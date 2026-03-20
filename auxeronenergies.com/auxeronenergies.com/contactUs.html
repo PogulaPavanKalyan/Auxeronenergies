@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Auxeron Energies</title>
+
+  <link rel="icon" type="image/png" href="Images/logobg.png">
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+    .navbar {
+  background: #ffffff;
+  padding: 12px 0;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  margin-left: 40px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #222;
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgb(245, 131, 10);
+}
+.navbar-nav .nav-link.active {
+  background: #0e1d3b;
+  color: #ffffff !important;
+  border-radius: 20px;
+}
+.navbar .dropdown:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0;
+
+}
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+.dropdown-menu {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+  background-color: rgb(255, 255, 255);
+}
+
+.dropdown:hover .dropdown-menu {
+  transform: translateX(-15px);
+  pointer-events: auto;
+}
+.dropdown-menu .dropdown-item:hover{
+    color: rgb(245, 131, 10);
+    background-color:rgb(255, 255, 255);
+    transform: scale(1.05);
+}
+.request-btn {
+  background: #0b2a3a;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.request-btn:hover {
+  background: #093043;
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  .logo {
+    height: 40px;
+  }
+  .navbar-toggler{
+    margin-right: 20px;
+  }
+   .mobile-nav {
+    top: 0;
+    left: 0;
+
+     height: fit-content;
+                width: 260px;
+                max-width: 85%;
+
+    background: #ffffff;
+    padding: 70px 20px 20px;
+
+    transform: translateX(-100%);
+    transition: transform 0.10s ease;
+
+    z-index: 1050;
+    overflow-y: auto;
+  }
+  .mobile-nav.show {
+    transform: translateX(0);
+  }
+
+  .mobile-nav .navbar-nav {
+    align-items: flex-start;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .mobile-nav .dropdown-menu {
+    position: static;
+    display: none;
+    border: none;
+    box-shadow: none;
+    padding-left: 15px;
+  }
+
+  .mobile-nav .dropdown.show .dropdown-menu {
+    display: block;
+  }
+}
+
+
+
+
+
+
+
+/* BASE */
+body {
+  padding-top: 50px;
+  background: #f6f9fc;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* HERO */
+.contact-hero {
+  height: 280px;
+    border-radius: 0 0 50px 50px;
+   background-image: url("Images/contactimage.jpeg");
+    background-size: cover;
+     background-position: center;
+       background-repeat: no-repeat;
+       position: relative;
+      
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.hero-box {
+  padding:  20px 55px;
+  border-radius: 20px;
+ 
+}
+
+.hero-box h1 {
+  color: hsl(0, 100%, 99%);
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0;
+  
+}
+
+/* MAIN CARD */
+.main-card {
+  margin-top: 60px;
+}
+
+/* IMAGE */
+.contact-image {
+   background-image: url("Images/contactimage1.jpeg");
+    background-size: cover;
+     background-position: center;
+       background-repeat: no-repeat;
+       position: relative;
+       min-height: 100%;
+} 
+
+/* FORM */
+.form-panel {
+  background: var(--light-blue);
+}
+
+.form-panel h3 {
+  color: var(--dark);
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 12px 14px;
+
+}
+.form-select {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+
+  /* ✨ smooth transitions */
+  transition: 
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Focus animation */
+.form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+
+
+
+/* CONTACT INFO */
+.contact-info {
+  background: #1f2937;
+  color: #fff;
+  border-radius: 14px;
+}
+
+
+
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color:#1f2937 ;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+/* BUTTON */
+.btn-primary {
+  background: #1f2937;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 28px;
+}
+
+
+
+
+
+
+
+.footer {
+  background: #0e1d3b;
+  padding: 60px 0;
+  font-size: 15px;
+  border-top: 1px solid rgb(245, 131, 10);
+  border-bottom: 1px solid rgb(245, 131, 10);
+}
+
+.footer-logo {
+  height: 120px;
+  margin-bottom: 15px;
+  margin-left: 60px;
+}
+
+.footer-text {
+  color: #fdfcfc;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.footer-title {
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  color: #fdfcfc;
+}
+.footer-lists {
+  list-style: none;
+  padding: 0;
+  color: #fdfcfc;
+}
+
+.footer-list li {
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.footer-lists li {
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.footer-list i {
+  margin-right: 8px;
+}
+.footer-lists i {
+  margin-right: 8px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #000000;
+  color: #fff;
+  border-radius: 50px;
+  margin-right: 8px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  background: rgb(245, 131, 10);
+}
+
+.footer-list li:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-list a:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-lists li:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-lists a:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+
+.footer-bottom {
+  padding: 15px 0;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #0e1d3b;
+  display: flex;
+}
+
+.footer-bottom strong {
+  color: #d69a34; 
+}
+.footer-bottom a{
+    text-decoration: none;
+    color: #d69a34;
+}
+.footer-list a{
+    text-decoration: none;
+    color: #fff;
+}
+.footer-lists a{
+    text-decoration: none;
+    color: #fff;
+}
+@media (max-width:576px) {
+    .footer-logo{
+        margin-left: 0;
+        height: 60px;
+        margin-top: 2px;
+    }
+    .footer{
+        padding: 3px;
+    }
+    .footer-lists {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+  .footer-list li {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .footer-list i {
+    margin-right: 6px;
+    font-size: 12px;
+  }
+  .footer-bottom {
+    font-size: 10px;        
+    line-height: 1.4;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .footer-bottom .container {
+    padding: 0 10px;
+    margin-bottom: 4px;
+  }
+
+  .footer-bottom strong {
+    font-weight: 600;
+  }
+}
+
+
+/* WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  z-index: 999;
+  text-decoration: none;
+}
+@media (max-width:320px) {
+  .contact-info{
+    width:100%;
+  }
+ 
+    .contact-hero {
+    height: 160px;
+    border-radius: 0 0 20px 20px;
+  }
+  .icon-circle{
+    width:34px;
+    height: 34px;
+  }
+    .hero-box h1 {
+    font-size: 30px;
+  }
+}
+/* MOBILE */
+@media(min-width:321px) and (max-width: 767px) {
+  .contact-hero {
+       height: 160px;
+    border-radius: 0 0 20px 20px;
+  }
+  .icon-circle{
+    width:36px;
+    height: 36px;
+  }
+
+  .hero-box h1 {
+    font-size: 30px;
+  }
+
+  .main-card {
+    margin-top: 0;
+  }
+
+  .contact-image {
+
+    min-height: 220px;
+  }
+    .contact-info {
+    margin: 0 16px;      /* safe mobile spacing */
+    text-align: left;
+  }
+
+  .contact-info .row > div {
+    justify-content: flex-start;
+  }
+  
+
+}
+@media(min-width:768px) and (max-width: 1023px) {
+  .contact-hero {
+  height: 200px;
+    border-radius: 0 0 30px 30px;
+  }
+  .icon-circle{
+    width:36px;
+    height: 36px;
+  }
+
+  .hero-box h1 {
+    font-size: 30px;
+  }
+
+  .main-card {
+    margin-top: 0;
+  }
+
+  .contact-image {
+
+    min-height: 340px;
+  
+  }
+    .contact-info {
+    margin: 0 16px;      /* safe mobile spacing */
+    text-align: left;
+  }
+
+  .contact-info .row > div {
+    justify-content: flex-start;
+  }
+  
+
+}
+
+
+</style>
+</head>
+
+<body>
+ <nav class="navbar navbar-expand-lg navbar fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img src="Images/logobg.png" alt="Logo" class="logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="container">
+
+
+
+      <div class="collapse navbar-collapse justify-content-center mobile-nav" id="navbar">
+        <ul class="navbar-nav gap-lg-4 align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          
+
+          <li class="nav-item">
+            <a class="nav-link" href="solarsystems.html">Solar</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Electronic Security
+            </a>
+            <ul class="dropdown-menu p-2">
+              <li><a class="dropdown-item p-2" href="cctv.html">Charging points & Environment projects</a></li>
+              <li><a class="dropdown-item p-2" href="intercom.html">Intercom Systems(EPABX/IPABX)</a></li>
+              <li><a class="dropdown-item p-2" href="fire.html">Fire Detection System</a></li>
+              <li><a class="dropdown-item p-2" href="controlacesses.html">Access Control Systems</a></li>
+              <li><a class="dropdown-item p-2" href="boom.html">Boom Barriers</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="electricalpage.html">Electrical</a>
+          </li>
+              <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contactUs.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+      <a href="contactUs.html" class="btn request-btn d-none d-lg-block"
+        style="background-color: #093043;color:white;padding:10px">
+        Request A Quote
+      </a>
+
+    </div>
+  </nav>
+
+
+<!-- HERO -->
+<section class="contact-hero ">
+  
+    <div class="hero-box ">
+      <h1>Contact Us</h1>
+    </div>
+
+</section>
+
+
+<!-- IMAGE + FORM -->
+<section class="py-5">
+  <div class="container main-card mt-3">
+    <div class="row g-0 shadow-lg rounded-4 overflow-hidden">
+
+      <!-- IMAGE -->
+      <div class="col-lg-6">
+        <div class="contact-image h-50">
+        
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="col-lg-6 form-panel p-4 p-lg-5">
+        <small class="text-success fw-semibold">
+          <i class="bi bi-envelope"></i> SEND US EMAIL
+        </small>
+        <h3 class="fw-bold mb-4">Let’s discuss a project</h3>
+
+<form id="contactForm">
+  <div class="mb-3">
+    <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+  </div>
+  <div class="mb-3">
+    <input type="email" id="email" class="form-control" placeholder="Your Email" required>
+  </div>
+  <div class="mb-3">
+    <select id="subject" class="form-select" required>
+      <option value="" disabled selected>Select Subject</option>
+      <option value="CCTV Surveillance Solution(AHD/IP)">CCTV Surveillance Solution(AHD/IP)</option>
+      <option value="Intercom Systems(EPABX/IPABX)">Intercom Systems(EPABX/IPABX)</option>
+      <option value="Fire Detection System">Fire Detection System</option>
+      <option value="Access Control Systems">Access Control Systems</option>
+      <option value="Boom Barriers">Boom Barriers</option>
+      
+    </select>
+  </div>
+  <div class="mb-3">
+    <textarea id="message" class="form-control" rows="4" placeholder="Your Message" required></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- MAP -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d61272.25465529092!2d80.41091935469234!3d16.296562436787877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sPlot%20No.%20G1%2C%20Swathi%20Sai%20Homes%2C%20Srinivasa%20Rao%20Thota%2C%20Beside%20Narasaraopet%20Road%2C%20Guntur%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1769492450232!5m2!1sen!2sin"
+      style="width:100%;height:350px;border:0;border-radius:12px;"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+<!-- CONTACT INFO BELOW (SINGLE ROW) -->
+<section class="py-4">
+  <div class="container">
+    <div class="contact-info px-3 py-4">
+      <div class="row text-lg-start">
+
+        <div class="col-lg-4 d-flex align-items-center mb-3 mb-lg-0 ">
+          <div class="icon-circle">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+          <div>
+            <strong>Our Location</strong><br>
+            Hyderabad, India
+          </div>
+        </div>
+
+        <div class="col-lg-4 d-flex align-items-center mb-3 mb-lg-0">
+          <div class="icon-circle">
+            <i class="bi bi-telephone-fill"></i>
+          </div>
+          <div>
+            <strong>Call Us</strong><br>
+            +91 7660009989
+          </div>
+        </div>
+
+        <div class="col-lg-4 d-flex align-items-center">
+          <div class="icon-circle">
+            <i class="bi bi-envelope-fill"></i>
+          </div>
+          <div>
+            <strong>Email Us</strong><br>
+            contact@auxeronenergies.com
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="Images/logo.jpeg"     style="border-radius: 50%;" alt="Auxerion" class="footer-logo">
+<p class="footer-text">
+  Solar energy is a clean and renewable power source that harnesses sunlight to generate electricity efficiently.<br>
+  It reduces energy costs, lowers carbon emissions, and supports a sustainable future.
+</p>
+
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quicklinks</h5>
+          <ul class="footer-lists">
+            <li><i class="fas fa-caret-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="about.html">About</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="solarsystems.html">Solar</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="contactUs.html">Contact</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="electricalpage.html">Electricals</a></li>
+            
+            
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">About</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-caret-right"></i> <a href="cctv.html">Charging Points & Environment Projects
+            </a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="intercom.html">Intercom Systems (EPABX/IPABX)</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="fire.html">Fire Detection System</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="boom.html">Boom Barriers</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="controlacesses.html">Access Control Systems</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Address</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-location-dot"></i> <a href="#"> Plot No. G1, Swathi Sai Homes,<br>
+            Srinivasa Rao Thota, Beside Narasaraopet Road,<br>
+            Guntur, Andhra Pradesh</a></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+919439847247">For Enquires - 94398 47247</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto: contact@auxeronenergies.com"> contact@auxeronenergies.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<div class="footer-bottom ">
+    <div class="container text-center">Copyright © 2023 <strong>AUXERON Engineering</strong> | All Rights Reserved.</div>
+    <div class="container text-center">Designed by @ <a href="https://ygrgobalitservices.com/" target="_blank">YGR Gobal IT Services Pvt.Ltd.2023</a></div>
+</div>
+
+
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/917660009986" class="whatsapp-float" target="_blank">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const subject = document.getElementById("subject").value;
+  const message = document.getElementById("message").value;
+
+  const phoneNumber = "917660009986"; // 🔴 Replace with your WhatsApp number (country code + number)
+
+  const text = 
+   
+    ` Name: ${name}%0A` +
+    ` Email: ${email}%0A` +
+    ` Subject: ${subject}%0A` +
+    ` Message: ${message}`;
+
+  const whatsappURL = `https://wa.me/${phoneNumber}?text=${text}`;
+
+  window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us | Auxeron Energies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/png" href="Images/logobg.png">
+
+
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+:root{
+  --primary: #0B3B70;      
+  --secondary: #2393f5;    
+  --accent: #f5af2d;       
+  --light-bg: #FFFFFF;     
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  overflow-x:hidden;
+  background-color: var(--light-bg);
+  margin-top: 80px; /* space for fixed navbar */
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #ffffff;
+  padding: 10px 15;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  margin-left: 40px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #222;
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgb(245, 131, 10);
+}
+.navbar-nav .nav-link.active {
+  background: #0e1d3b;
+  color: #ffffff !important;
+  border-radius: 20px;
+}
+.navbar .dropdown:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0;
+
+}
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+.dropdown-menu {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+  background-color: rgb(255, 255, 255);
+}
+
+.dropdown:hover .dropdown-menu {
+  transform: translateX(-15px);
+  pointer-events: auto;
+}
+.dropdown-menu .dropdown-item:hover{
+    color: rgb(245, 131, 10);
+    background-color:rgb(255, 255, 255);
+    transform: scale(1.05);
+}
+.request-btn {
+  background: #0b2a3a;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.request-btn:hover {
+  background: #093043;
+  color: #fff;
+}
+.read-more-btn{
+  display: none;
+}
+
+
+@media (max-width: 576px) {
+  
+   
+  .logo {
+    height: 40px;
+  }
+  .navbar-toggler{
+    margin-right: 20px;
+  }
+   .mobile-nav {
+    top: 0;
+    left: 0;
+
+    height:100vh;
+    width: 260px;
+    max-width: 85%;
+
+    background: #ffffff;
+    padding: 70px 20px 20px;
+
+    transform: translateX(-100%);
+    transition: transform 0.10s ease;
+
+    z-index: 1050;
+    overflow-y: auto;
+  }
+  .mobile-nav.show {
+    transform: translateX(0);
+  }
+
+  .mobile-nav .navbar-nav {
+    align-items: flex-start;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .mobile-nav .dropdown-menu {
+    position: static;
+    display: none;
+    border: none;
+    box-shadow: none;
+    padding-left: 15px;
+  }
+
+  .mobile-nav .dropdown.show .dropdown-menu {
+    display: block;
+  }
+}
+.dropdown-menu {
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.request-btn {
+  background: var(--primary);
+  color: var(--light-bg);
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.request-btn:hover {
+  background: var(--secondary);
+  color: var(--accent);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:30vh;
+  background:
+    linear-gradient(120deg, rgba(11,59,112,0.85), #0B3B70),
+    url("https://images.unsplash.com/photo-1509395176047-4a66953fd231") center/cover;
+  display:flex;
+  align-items:center;
+  color: var(--accent);
+  position: relative;
+  text-align: center; 
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+.hero h1{
+  font-weight: bold;
+  font-size: 3rem;
+  animation:floatText 4s infinite ease-in-out;
+}
+.hero p{
+  font-size: 1.25rem;
+  margin-top: 15px;
+}
+@keyframes floatText{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding: 60px ;
+}
+
+/* ================= UNDERLINE ================= */
+.underline{
+  position: relative;
+  display:inline-block;
+  color: var(--primary);
+  font-weight: 600;
+}
+.underline::after{
+  content:"";
+  position:absolute;
+  width:0;
+  height:4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  bottom:-10px;
+  left:0;
+  transition:0.4s;
+}
+.underline:hover::after{width:100%;}
+
+/* ================= ABOUT IMAGE ================= */
+.about-img{
+  border-radius: 20px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+}
+
+/* ================= ICON BOX ================= */
+.icon-box{
+  background: rgba(11,59,112,0.1);
+  border-radius: 20px;
+  padding: 30px 20px;
+  transition: 0.6s;
+
+}
+.icon-box:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 30px rgba(35,137,215,0.25);
+}
+.icon-box i{
+  font-size:45px;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+/* ================= COUNTERS ================= */
+.counter{
+  font-size:48px;
+  font-weight:700;
+  color: var(--primary);
+}
+
+/* ================= TESTIMONIALS ================= */
+.testimonial {
+  background: rgba(11,59,112,0.05);
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+}
+.testimonial::before {
+  
+  font-size: 60px;
+  color: rgba(11,59,112,0.15);
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-weight: bold;
+}
+.testimonial p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.testimonial h6 {
+  font-weight: 600;
+  color: var(--secondary);
+}
+.testimonial small {
+  font-size: 14px;
+  color: #555;
+}
+.testimonial:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 0 60px #0B3B70;
+} 
+/* ================= CTA ================= */
+.cta{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  text-align:center;
+}
+.cta h2{font-weight:700}
+.btn-magnetic{
+  padding:14px 40px;
+  border-radius:30px;
+  font-weight:600;
+} 
+
+
+/* ================= MAGNETIC BUTTON ================= */
+.btn-magnetic{
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease;
+}
+.btn-magnetic::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.35),
+    transparent 60%);
+  opacity:0;
+  transition:.3s;
+}
+.btn-magnetic:hover::after{opacity:1;}
+ 
+
+
+
+.footer {
+  background: #0e1d3b;
+  padding: 60px 0;
+  font-size: 15px;
+  border-top: 1px solid rgb(245, 131, 10);
+  border-bottom: 1px solid rgb(245, 131, 10);
+}
+
+.footer-logo {
+  height: 120px;
+  margin-bottom: 15px;
+  margin-left: 60px;
+}
+
+.footer-text {
+  color: #fdfcfc;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.footer-title {
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  color: #fdfcfc;
+}
+.footer-lists {
+  list-style: none;
+  padding: 0;
+  color: #fdfcfc;
+}
+
+.footer-list li {
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.footer-lists li {
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.footer-list i {
+  margin-right: 8px;
+}
+.footer-lists i {
+  margin-right: 8px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #000000;
+  color: #fff;
+  border-radius: 50px;
+  margin-right: 8px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  background: rgb(245, 131, 10);
+}
+
+.footer-list li:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-list a:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-lists li:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+.footer-lists a:hover {
+  transform: scale(1.05);
+  color: rgb(245, 131, 10);
+}
+
+.footer-bottom {
+  padding: 15px 0;
+  font-size: 14px;
+  color: #ffffff;
+  background-color: #0e1d3b;
+  display: flex;
+}
+
+.footer-bottom strong {
+  color: #d69a34; 
+}
+.footer-bottom a{
+    text-decoration: none;
+    color: #d69a34;
+}
+.footer-list a{
+    text-decoration: none;
+    color: #fff;
+}
+.footer-lists a{
+    text-decoration: none;
+    color: #fff;
+}
+@media (max-width:576px) {
+    .footer-logo{
+        margin-left: 0;
+        height: 60px;
+        margin-top: 2px;
+    }
+    .footer{
+        padding: 3px;
+    }
+    .footer-lists {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    column-gap: 16px;
+    row-gap: 10px;
+  }
+  .footer-list li {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+  }
+
+  .footer-list i {
+    margin-right: 6px;
+    font-size: 12px;
+  }
+  .footer-bottom {
+    font-size: 10px;        
+    line-height: 1.4;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .footer-bottom .container {
+    padding: 0 10px;
+    margin-bottom: 4px;
+  }
+
+  .footer-bottom strong {
+    font-weight: 600;
+  }
+}
+
+
+
+
+
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media(max-width:768px){
+  body{margin-top:70px;}
+  section{padding:40px 15px;}
+  .hero{height:30vh;padding:80px 15px;
+    margin-top: 0%;
+  }
+  .hero h1{font-size:2rem;}
+  .hero p{font-size:1rem;}
+  .logo{height:40px;margin-left:10px;}
+  .about-img{margin-top:25px;}
+ .counter{
+    background: #ffffff;
+    border-radius: 16px;            /* 👈 rounded corners */
+    padding: 20px 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .counter + p{
+    
+    
+   
+    margin-top: -5px;
+    
+  }
+
+  /* Wrap each counter column like a card */
+  .row.g-4 > div[class*="col-"]{
+    padding: 15px;
+  }
+  
+  .testimonial{text-align:center;}
+  .btn-magnetic{width:100%;}
+ 
+  .values-scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 10px;
+
+    /* Smooth scrolling */
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .values-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .value-item {
+    flex: 0 0 85%;
+    max-width: 100%;
+    scroll-snap-align: center;
+  }
+
+  .icon-box {
+    height: 100%;
+   
+  } 
+  .about-text{
+    max-height: 120px; /* collapsed height */
+    overflow: hidden;
+    position: relative;
+    transition: max-height 0.4s ease;
+  }
+
+  .about-text.expanded{
+    max-height: 1000px; /* expand */
+  }
+
+  .read-more-btn{
+    margin-top: 10px;
+    display: inline-block;
+  }
+  
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+ <nav class="navbar navbar-expand-lg navbar fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img src="Images/logobg.png" alt="Logo" class="logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="container">
+
+
+
+      <div class="collapse navbar-collapse justify-content-center mobile-nav" id="navbar">
+        <ul class="navbar-nav gap-lg-4 align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="solarsystems.html">Solar</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Electronic Security
+            </a>
+            <ul class="dropdown-menu p-2">
+               <li><a class="dropdown-item p-2" href="cctv.html">Charging Points & Environments Projects</a></li>
+              <li><a class="dropdown-item p-2" href="intercom.html">Intercom Systems(EPABX/IPABX)</a></li>
+              <li><a class="dropdown-item p-2" href="fire.html">Fire Detection System</a></li>
+              <li><a class="dropdown-item p-2" href="controlacesses.html">Access Control Systems</a></li>
+              <li><a class="dropdown-item p-2" href="boom.html">Boom Barriers</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="electricalpage.html">Electrical</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="contactUs.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+      <a href="contactUs.html" class="btn request-btn d-none d-lg-block"
+        style="background-color: #093043;color:white;padding:10px">
+        Request A Quote
+      </a>
+
+    </div>
+  </nav>
+
+
+
+
+<!-- HERO -->
+<section class="hero text-center">
+  <div class="container">
+    <h1>Auxeron Energies Constructions</h1>
+    <p>Powering a smarter, safer & sustainable future</p>
+
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-md-6 reveal">
+        <h2 class="underline">Who We Are</h2>
+
+        <p class="mt-4 about-text">
+         At Captiva, we are dedicated to revolutionizing the way you power and connect your world. Specializing in solar energy, EV charging points, and sustainable environmental projects, our mission is to deliver innovative, reliable, and eco-friendly solutions that enhance the quality of life for individuals and businesses alike.
+        </p>
+
+        <!-- Read More Button (Mobile Only) -->
+        <button class="btn btn-outline-primary btn-sm read-more-btn">
+          Read More
+        </button>
+      </div>
+
+      <div class="col-md-6 reveal">
+        <img src="Images/gettyimages-168386317-2048x2048.jpg" class="img-fluid about-img">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- COUNTERS -->
+<section class="text-center">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-6 col-md-3 reveal">
+        <div class="counter" data-target="500">0</div>
+        <p>Projects</p>
+      </div>
+
+      <div class="col-6 col-md-3 reveal">
+        <div class="counter" data-target="300">0</div>
+        <p>Clients</p>
+      </div>
+
+      <div class="col-6 col-md-3 reveal">
+        <div class="counter" data-target="10">0</div>
+        <p>Years</p>
+      </div>
+
+      <div class="col-6 col-md-3 reveal">
+        <div class="counter" data-target="24">0</div>
+        <p>Support</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- VALUES -->
+<section class="text-center">
+  <div class="container">
+    <h2 class="mb-5 underline">Our Core Values</h2>
+
+    <div class="row values-scroll">
+      <div class="col-md-4 reveal value-item">
+        <div class="icon-box">
+          <i class="bi bi-bullseye"></i>
+          <h4>Mission</h4>
+          <p>
+            Our mission is to empower communities and businesses by providing
+            innovative technologies 
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 reveal value-item">
+        <div class="icon-box">
+          <i class="bi bi-eye"></i>
+          <h4>Vision</h4>
+          <p>
+            We envision a world where every home, business, and public space
+            benefits from clean energy, advanced security, 
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 reveal value-item">
+        <div class="icon-box">
+          <i class="bi bi-award"></i>
+          <h4>Values</h4>
+          <p>
+            With years of experience and a skilled team, we bring cutting-edge
+            solutions that transform lives
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2 class="mb-4">Let’s Build a Smarter Energy Future</h2>
+<a href="#" class="btn btn-light btn-lg btn-magnetic">Contact Us</a>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="bg-light">
+<div class="container">
+<h2 class="text-center mb-5 underline">What Our Clients Say</h2>
+<div class="row g-4">
+  <div class="col-md-4 reveal">
+    <div class="testimonial">
+      <p>
+        “Auxeron Energies delivered our solar project ahead of schedule with
+        outstanding quality. Their technical expertise is truly commendable.”
+      </p>
+      <h6>Ramesh Kumar</h6>
+      <small>Operations Manager – Manufacturing Unit</small>
+    </div>
+  </div>
+  <div class="col-md-4 reveal">
+    <div class="testimonial">
+      <p>
+        “From design to execution, the team was extremely professional.
+        Our electrical and security systems are now highly reliable.”
+      </p>
+      <h6>Anitha Rao</h6>
+      <small>Facility Head – Corporate Office</small>
+    </div>
+  </div>
+  <div class="col-md-4 reveal">
+    <div class="testimonial">
+      <p>
+        “Excellent workmanship, transparent pricing, and responsive after-sales
+        support. Highly recommended for solar and electrical solutions.”
+      </p>
+      <h6>Vikram Sharma</h6>
+      <small>Plant Director – Industrial Client</small>
+    </div>
+  </div>
+</div>
+</div>
+</section> 
+
+
+
+ <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="Images/logo.jpeg"     style="border-radius: 50%;" alt="Auxerion" class="footer-logo">
+<p class="footer-text">
+  Solar energy is a clean and renewable power source that harnesses sunlight to generate electricity efficiently.<br>
+  It reduces energy costs, lowers carbon emissions, and supports a sustainable future.
+</p>
+
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quicklinks</h5>
+          <ul class="footer-lists">
+            <li><i class="fas fa-caret-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="about.html">About</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="solarsystems.html">Solar</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="contactUs.html">Contact</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="electricalpage.html">Electricals</a></li>
+            
+            
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">About</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-caret-right"></i> <a href="cctv.html">Charging Points & Environment Projects
+            </a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="intercom.html">Intercom Systems (EPABX/IPABX)</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="fire.html">Fire Detection System</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="boom.html">Boom Barriers</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="controlacesses.html">Access Control Systems</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Address</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-location-dot"></i> <a href="#"> Plot No. G1, Swathi Sai Homes,<br>
+            Srinivasa Rao Thota, Beside Narasaraopet Road,<br>
+            Guntur, Andhra Pradesh</a></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+919439847247">For Enquires - 94398 47247</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto: contact@auxeronenergies.com"> contact@auxeronenergies.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="footer-bottom ">
+    <div class="container text-center">Copyright © 2026 <strong>AUXERON Engineering</strong> | All Rights Reserved.
+    </div>
+    <div class="container text-center">Designed by @ <a href="https://ygrgobalitservices.com/" target="_blank">YGR
+        Gobal IT Services Pvt.Ltd.2023</a></div>
+  </div>
+<!-- JS -->
+<script>
+/* Scroll Reveal */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Counters */
+document.querySelectorAll('.counter').forEach(counter=>{
+  const update=()=>{
+    const target=+counter.dataset.target;
+    const count=+counter.innerText;
+    const inc=Math.ceil(target/100);
+    if(count<target){
+      counter.innerText=count+inc;
+      setTimeout(update,20);
+    } else counter.innerText=target;
+  };
+  update();
+});
+
+/* Magnetic Button */
+document.querySelectorAll('.btn-magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2;
+    const y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*0.15}px,${y*0.15}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>btn.style.transform='translate(0,0)');
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".read-more-btn");
+  const text = document.querySelector(".about-text");
+
+  if (!btn || !text) return;
+
+  btn.addEventListener("click", () => {
+    text.classList.toggle("expanded");
+
+    btn.textContent = text.classList.contains("expanded")
+      ? "Read Less"
+      : "Read More";
+  });
+});
+</script>
+
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const navbar = document.getElementById("navbar");
+  const toggler = document.querySelector(".navbar-toggler");
+
+  let isOpen = false;
+
+  toggler.addEventListener("click", function () {
+    isOpen = !isOpen;
+
+    if (isOpen) {
+      navbar.classList.add("show");
+    } else {
+      navbar.classList.remove("show");
+    }
+  });
+});
+</script>
+</body>
+</html>

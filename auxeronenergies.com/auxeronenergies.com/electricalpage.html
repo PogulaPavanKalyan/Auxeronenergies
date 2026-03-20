@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Page</title>
+
+    <link rel="icon" type="image/png" href="Images/logobg.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: #1C1C1C;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #ffffff;
+            padding: 12px 0;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+            max-height: 100%;
+            object-fit: contain;
+            margin-left: 40px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: #222;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: rgb(245, 131, 10);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: #0e1d3b;
+            color: #ffffff !important;
+            border-radius: 20px;
+        }
+
+        .navbar .dropdown:hover>.dropdown-menu {
+            display: block;
+            margin-top: 0;
+
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .dropdown-menu {
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transform: translateX(10px);
+            transition: all 0.2s ease;
+            background-color: rgb(255, 255, 255);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            transform: translateX(-15px);
+            pointer-events: auto;
+        }
+
+        .dropdown-menu .dropdown-item:hover {
+            color: rgb(245, 131, 10);
+            background-color: rgb(255, 255, 255);
+            transform: scale(1.05);
+        }
+
+        .request-btn {
+            background: #0b2a3a;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .request-btn:hover {
+            background: #093043;
+            color: #fff;
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                height: 40px;
+            }
+
+            .navbar-toggler {
+                margin-right: 20px;
+            }
+
+            .mobile-nav {
+                top: 0;
+                left: 0;
+
+                height: 100vh;
+                width: 260px;
+                max-width: 85%;
+
+                background: #ffffff;
+                padding: 70px 20px 20px;
+
+                transform: translateX(-100%);
+                transition: transform 0.10s ease;
+
+                z-index: 1050;
+                overflow-y: auto;
+            }
+
+            .mobile-nav.show {
+                transform: translateX(0);
+            }
+
+            .mobile-nav .navbar-nav {
+                align-items: flex-start;
+            }
+
+            .mobile-nav .nav-link {
+                padding: 12px 0;
+                width: 100%;
+            }
+
+            .mobile-nav .dropdown-menu {
+                position: static;
+                display: none;
+                border: none;
+                box-shadow: none;
+                padding-left: 15px;
+            }
+
+            .mobile-nav .dropdown.show .dropdown-menu {
+                display: block;
+            }
+        }
+
+        /* ---------- TOP IMAGE ABOVE HERO ---------- */
+        .top-banner {
+            padding: 0;
+            margin-top: 80px; 
+            /* because navbar is fixed */
+        }
+
+        .top-banner-inner {
+            width: 100%;
+            position: relative;
+            
+        }
+
+        .top-banner-inner img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            display: block;
+         
+        }
+
+        /* Banner Heading */
+        .banner-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e2e9f0;
+            font-size: 48px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+        }
+
+
+        /* HERO */
+        .hero-new {
+            padding: 90px 20px 60px;
+        }
+
+        .hero-wrapper {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            color: #061A2D;
+            margin-bottom: 16px;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #4A5568;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn.primary {
+            background: #0e1d3b;
+            color: #fff;
+        }
+
+        .btn.ghost {
+            border: 2px solid #0e1d3b;
+            color: #0e1d3b;
+            background: transparent;
+        }
+
+        .hero-image img {
+            border-radius: 18px;
+        }
+
+        .hero-stats-card {
+            margin: 50px auto 0;
+            background: #F4F7FA;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            padding: 26px;
+            max-width: 960px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .hero-stats-card h3 {
+            font-size: 28px;
+            color: #0e1d3b;
+        }
+
+        .hero-stats-card p {
+            font-size: 13px;
+        }
+
+        /* WHY US */
+        .why-us {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .why-us h2 {
+            font-size: 38px;
+            color: #0e1d3b;
+        }
+
+        .why-intro {
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .why-card {
+            background: #F4F7FA;
+            padding: 28px;
+            border-radius: 14px;
+            text-align: left;
+        }
+
+        /* SERVICES */
+        .services-section {
+            padding: 80px 20px;
+        }
+
+        .service-grid {
+            display: grid;
+            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .service-card {
+            background: #F4F7FA;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .service-card h3 {
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .testimonial-box {
+            background: #F4F7FA;
+            padding: 26px;
+            border-radius: 14px;
+        }
+
+        .testimonial-box p {
+            font-size: 15px;
+        }
+
+        .testimonial-box span {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+            color: #0e1d3b;
+        }
+
+        /* CONTACT CTA */
+        .contact-cta {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-cta h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .contact-cta p {
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        /*Footer*/
+
+        .footer {
+            background: #0e1d3b;
+            padding: 60px 0;
+            font-size: 15px;
+            border-top: 1px solid rgb(245, 131, 10);
+            border-bottom: 1px solid rgb(245, 131, 10);
+        }
+
+        .footer-logo {
+            height: 120px;
+            margin-bottom: 15px;
+            margin-left: 60px;
+        }
+
+        .footer-text {
+            color: #fdfcfc;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .footer-list {
+            list-style: none;
+            padding: 0;
+            color: #fdfcfc;
+        }
+
+        .footer-lists {
+            list-style: none;
+            padding: 0;
+            color: #fdfcfc;
+        }
+
+        .footer-list li {
+            margin-bottom: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .footer-lists li {
+            margin-bottom: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .footer-list i {
+            margin-right: 8px;
+        }
+
+        .footer-lists i {
+            margin-right: 8px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: #000000;
+            color: #fff;
+            border-radius: 50px;
+            margin-right: 8px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: rgb(245, 131, 10);
+        }
+
+        .footer-list li:hover {
+            transform: scale(1.05);
+            color: rgb(245, 131, 10);
+        }
+
+        .footer-list a:hover {
+            transform: scale(1.05);
+            color: rgb(245, 131, 10);
+        }
+
+        .footer-lists li:hover {
+            transform: scale(1.05);
+            color: rgb(245, 131, 10);
+        }
+
+        .footer-lists a:hover {
+            transform: scale(1.05);
+            color: rgb(245, 131, 10);
+        }
+
+        .footer-bottom {
+            padding: 15px 0;
+            font-size: 14px;
+            color: #ffffff;
+            background-color: #0e1d3b;
+            display: flex;
+        }
+
+        .footer-bottom strong {
+            color: #d69a34;
+        }
+
+        .footer-bottom a {
+            text-decoration: none;
+            color: #d69a34;
+        }
+
+        .footer-list a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .footer-lists a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        /* ================= FINAL MOBILE RESPONSIVE ================= */
+
+        @media (max-width: 768px) {
+
+            /*TOP Banner */
+
+            .top-banner{
+                margin-top: 0%;
+            }
+            .top-banner-inner img {
+                height: 120px;
+                border-bottom-left-radius: 24px;
+                border-bottom-right-radius: 24px;
+
+
+            }
+
+            .banner-title {
+                font-size: 26px;
+            }
+
+            /* -------- GLOBAL GAP REDUCE -------- */
+            section {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important;
+            }
+
+            /* -------- HERO -------- */
+            .hero-new {
+                padding-top: 40px !important;
+                padding-bottom: 35px !important;
+            }
+
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                display: none;
+                /* hero image remove on mobile */
+            }
+
+            .hero-text h1 {
+                font-size: 23px !important;
+                line-height: 1.25;
+            }
+
+            .hero-text p {
+                font-size: 12px !important;
+                margin-bottom: 18px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                gap: 14px;
+                align-items: center;
+            }
+
+            .btn {
+                width: 85%;
+                font-size: 12px !important;
+                padding: 10px 0 !important;
+            }
+
+            /* -------- STATS -------- */
+            .hero-stats-card {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 16px;
+                margin-top: 25px;
+            }
+
+            .hero-stats-card h3 {
+                font-size: 17px !important;
+            }
+
+            .hero-stats-card p {
+                font-size: 10px !important;
+            }
+
+            /* -------- WHY US (HORIZONTAL SCROLL) -------- */
+            .why-us h2 {
+                font-size: 24px !important;
+                margin-bottom: 10px;
+            }
+
+            .why-intro {
+                font-size: 14px !important;
+                /* increased */
+                line-height: 1.6;
+                margin-bottom: 28px !important;
+                padding: 0 8px;
+            }
+
+            .why-grid {
+                display: flex;
+                overflow-x: auto;
+                gap: 16px;
+                padding-bottom: 12px;
+                scroll-snap-type: x mandatory;
+            }
+
+            .why-card {
+                min-width: 85vw;
+                /* IMPORTANT: full text visible */
+                max-width: 85vw;
+                padding: 22px;
+                scroll-snap-align: start;
+            }
+
+            .why-card h3 {
+                font-size: 16px !important;
+                /* increased */
+                margin-bottom: 8px;
+            }
+
+            .why-card p {
+                font-size: 13px !important;
+                /* increased */
+                line-height: 1.6;
+            }
+
+            /* -------- SERVICES -------- */
+            .services-section h2 {
+                font-size: 23px !important;
+                margin-bottom: 18px;
+            }
+
+            .service-card img {
+                height: 160px;
+                object-fit: cover;
+            }
+
+            .service-card h3 {
+                font-size: 13px !important;
+                padding: 12px;
+            }
+
+            /* -------- TESTIMONIALS -------- */
+            .testimonials h2 {
+                font-size: 23px !important;
+                margin-bottom: 18px;
+            }
+
+            .testimonial-box {
+                padding: 18px;
+            }
+
+            .testimonial-box p {
+                font-size: 12px !important;
+            }
+
+            .testimonial-box span {
+                font-size: 11px;
+            }
+
+            /* -------- CONTACT CTA -------- */
+            .contact-cta,
+            .contact-cta-light {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important;
+            }
+
+            .contact-cta h2,
+            .contact-cta-light h2 {
+                font-size: 23px !important;
+            }
+
+            .contact-cta p,
+            .contact-cta-light p {
+                font-size: 12px !important;
+                margin-bottom: 18px;
+            }
+        }
+
+        @media (max-width:576px) {
+            .footer-logo {
+                margin-left: 0;
+                height: 60px;
+                margin-top: 2px;
+            }
+
+            .footer {
+                padding: 3px;
+            }
+
+            .footer-lists {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 16px;
+                row-gap: 10px;
+            }
+
+            .footer-list li {
+                display: flex;
+                align-items: center;
+                font-size: 14px;
+            }
+
+            .footer-list i {
+                margin-right: 6px;
+                font-size: 12px;
+            }
+
+            .footer-bottom {
+                font-size: 10px;
+                line-height: 1.4;
+                display: inline-block;
+                width: 100%;
+            }
+
+            .footer-bottom .container {
+                padding: 0 10px;
+                margin-bottom: 4px;
+            }
+
+            .footer-bottom strong {
+                font-weight: 600;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar fixed-top">
+        <a class="navbar-brand" href="index.html">
+            <img src="Images/logobg.png" alt="Logo" class="logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="container">
+
+
+
+            <div class="collapse navbar-collapse justify-content-center mobile-nav" id="navbar">
+                <ul class="navbar-nav gap-lg-4 align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="solarsystems.html">Solar</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            Electronic Security
+                        </a>
+                        <ul class="dropdown-menu p-2">
+                            <li><a class="dropdown-item p-2" href="cctv.html">Charging Points & Environment Projects</a>
+                            </li>
+                            <li><a class="dropdown-item p-2" href="intercom.html">Intercom Systems(EPABX/IPABX)</a></li>
+                            <li><a class="dropdown-item p-2" href="fire.html">Fire Detection System</a></li>
+                            <li><a class="dropdown-item p-2" href="controlacesses.html">Access Control Systems</a></li>
+                            <li><a class="dropdown-item p-2" href="boom.html">Boom Barriers</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="electricalpage.html">Electrical</a>
+                    </li>
+                              <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contactUs.html">Contact</a>
+                    </li>
+
+                </ul>
+            </div>
+
+            <a href="contactUs.html" class="btn request-btn d-none d-lg-block"
+                style="background-color: #093043;color:white;padding:10px">
+                Request A Quote
+            </a>
+
+        </div>
+    </nav>
+    <!-- TOP IMAGE ABOVE HERO -->
+    <section class="top-banner">
+        <div class="top-banner-inner">
+            <img src="Images/e4.jpg" alt="Electrical Infrastructure">
+            <h1 class="banner-title">Electrical</h1>
+        </div>
+    </section>
+
+
+
+    <!-- HERO -->
+    <section class="hero-new">
+        <div class="hero-wrapper">
+            <div class="hero-text">
+                <h1>Powering Infrastructure<br>With Precision & Safety</h1>
+                <p>We deliver end-to-end electrical solutions with a strong focus on safety and quality.</p>
+                <div class="hero-actions">
+                    <a href="contactUs.html" class="btn primary">Request a Quote</a>
+                    <!-- <a href="" class="btn ghost">Our Services</a> -->
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="Images/e1.jpg">
+            </div>
+        </div>
+
+        <div class="hero-stats-card">
+            <div>
+                <h3>1000+</h3>
+                <p>Projects</p>
+            </div>
+            <div>
+                <h3>10+</h3>
+                <p>Years</p>
+            </div>
+            <div>
+                <h3>100%</h3>
+                <p>Safety</p>
+            </div>
+            <div>
+                <h3>500+</h3>
+                <p>Clients</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us light">
+        <h2>Why Clients Trust Our Electrical Expertise</h2>
+        <p class="why-intro">We don’t just execute projects — we build reliable electrical infrastructure backed by
+            safety, quality, and engineering excellence.</p>
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>Proven Engineering Expertise</h3>
+                <p>Experienced engineers delivering technically sound and future-ready solutions.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>End-to-End Turnkey Solutions</h3>
+                <p>Complete project management from design to commissioning.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Safety-First Approach</h3>
+                <p>Strict compliance with safety standards and rigorous quality checks.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Quality-Certified Materials</h3>
+                <p>Use of trusted, approved materials ensuring durability and performance.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>On-Time Project Delivery</h3>
+                <p>Efficient planning and execution to meet timelines without compromise.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Transparent Communication</h3>
+                <p>Clear updates, documentation, and responsive client coordination.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Customized Solutions</h3>
+                <p>Tailored electrical systems based on project needs and site conditions.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Reliable After-Sales Support</h3>
+                <p>Dedicated maintenance, AMC, and long-term technical support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services-section">
+        <h2>Our Electrical Expertise</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <img src="Images/e2.jpg" alt="Transmission Lines">
+                <h3>High Voltage Transmission Lines</h3>
+            </div>
+            <div class="service-card">
+                <img src="Images/e3.jpg" alt="Substation Engineering">
+                <h3>Substation Engineering & Deployment</h3>
+            </div>
+            <div class="service-card">
+                <img src="Images/e4.jpg" alt="Rural Electrification">
+                <h3>Rural Electrification Projects</h3>
+            </div>
+            <div class="service-card">
+                <img src="Images/e5.jpg" alt="Cabling Solutions">
+                <h3>Underground & Overhead Cabling</h3>
+            </div>
+            <div class="service-card">
+                <img src="Images/e6.jpg" alt="Power Distribution">
+                <h3>Power Distribution Systems</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <h2>What Clients Say</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-box">
+                <p>Excellent execution!</p>
+                <span>Industrial Client</span>
+            </div>
+            <div class="testimonial-box">
+                <p>Highly reliable.</p>
+                <span>Govt Utility</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section class="contact-cta">
+        <h2>Ready to Power Your Project?</h2>
+        <p>Work with a trusted electrical partner.</p>
+        <a href="contactUs.html" class="btn primary">Request a Quote</a>
+    </section>
+    <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="Images/logo.jpeg"     style="border-radius: 50%;" alt="Auxerion" class="footer-logo">
+<p class="footer-text">
+  Solar energy is a clean and renewable power source that harnesses sunlight to generate electricity efficiently.<br>
+  It reduces energy costs, lowers carbon emissions, and supports a sustainable future.
+</p>
+
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quicklinks</h5>
+          <ul class="footer-lists">
+            <li><i class="fas fa-caret-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="about.html">About</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="solarsystems.html">Solar</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="contactUs.html">Contact</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="electricalpage.html">Electricals</a></li>
+            
+            
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">About</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-caret-right"></i> <a href="cctv.html">Charging Points & Environment Projects
+            </a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="intercom.html">Intercom Systems (EPABX/IPABX)</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="fire.html">Fire Detection System</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="boom.html">Boom Barriers</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="controlacesses.html">Access Control Systems</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Address</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-location-dot"></i> <a href="#"> Plot No. G1, Swathi Sai Homes,<br>
+            Srinivasa Rao Thota, Beside Narasaraopet Road,<br>
+            Guntur, Andhra Pradesh</a></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+919439847247">For Enquires - 94398 47247</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto: contact@auxeronenergies.com"> contact@auxeronenergies.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="footer-bottom ">
+    <div class="container text-center">Copyright © 2026 <strong>AUXERON Engineering</strong> | All Rights Reserved.
+    </div>
+    <div class="container text-center">Designed by @ <a href="https://ygrgobalitservices.com/" target="_blank">YGR
+        Gobal IT Services Pvt.Ltd.2023</a></div>
+  </div>
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const navbar = document.getElementById("navbar");
+            const toggler = document.querySelector(".navbar-toggler");
+
+            let isOpen = false;
+
+            toggler.addEventListener("click", function () {
+                isOpen = !isOpen;
+
+                if (isOpen) {
+                    navbar.classList.add("show");
+                } else {
+                    navbar.classList.remove("show");
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

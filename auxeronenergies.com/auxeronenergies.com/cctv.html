@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charging Points & Environment Project</title>
+
+  <link rel="icon" type="image/png" href="Images/logobg.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+     <link href="footer1.css" rel="stylesheet">
+
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* ===== TOP BANNER ===== */
+        body{
+            margin: 0;
+        }
+           .navbar {
+  background: #ffffff;
+  padding: 12px 0;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  margin-left: 40px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #222;
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgb(245, 131, 10);
+}
+.navbar-nav .nav-link.active {
+  background: #0e1d3b;
+  color: #ffffff !important;
+  border-radius: 20px;
+}
+.navbar .dropdown:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0;
+
+}
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+.dropdown-menu {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+  background-color: rgb(255, 255, 255);
+}
+
+.dropdown:hover .dropdown-menu {
+  transform: translateX(-15px);
+  pointer-events: auto;
+}
+.dropdown-menu .dropdown-item:hover{
+    color: rgb(245, 131, 10);
+    background-color:rgb(255, 255, 255);
+    transform: scale(1.05);
+}
+.request-btn {
+  background: #0b2a3a;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.request-btn:hover {
+  background: #093043;
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  .logo {
+    height: 40px;
+  }
+  .navbar-toggler{
+    margin-right: 20px;
+  }
+   .mobile-nav {
+    top: 0;
+    left: 0;
+
+    height: 100vh;
+    width: 260px;
+    max-width: 85%;
+
+    background: #ffffff;
+    padding: 70px 20px 20px;
+
+    transform: translateX(-100%);
+    transition: transform 0.10s ease;
+
+    z-index: 1050;
+    overflow-y: auto;
+  }
+  .mobile-nav.show {
+    transform: translateX(0);
+  }
+
+  .mobile-nav .navbar-nav {
+    align-items: flex-start;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .mobile-nav .dropdown-menu {
+    position: static;
+    display: none;
+    border: none;
+    box-shadow: none;
+    padding-left: 15px;
+  }
+
+  .mobile-nav .dropdown.show .dropdown-menu {
+    display: block;
+  }
+}
+        h1 {
+            background-image: url("Images/cpeps.webp");
+            background-size: contain;   /* 👈 shows full image */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #000;     /* fills empty space */
+
+            height: 300px;
+            width: 100%;
+
+            color: white;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        /* ===== IMAGE + CONTENT SECTION ===== */
+        /* ===== SOLAR SECTION ===== */
+.solar{
+    display: flex;
+    flex-direction: column; /* Mobile default: stacked */
+    gap: 18px;
+    padding: 20px 5%;
+}
+
+/* Mobile order: Heading → Image → Paragraph */
+.solar .content h2{
+    order: 1;
+    font-size: 26px;
+    color: #111;
+    text-align: center;
+}
+.solar .img{
+    order: 2;
+    text-align: center;
+}
+.solar .img img{
+    width: 50%;
+    height: 300px;
+    border-radius: 14px;
+}
+.solar .content p{
+    order: 3;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    text-align: justify;
+}
+
+/* Desktop view: image left, content right */
+/* ===== SOLAR SECTION ===== */
+.solar{
+    display: flex;
+    flex-direction: column; /* stacked on mobile */
+    gap: 18px;
+    padding: 20px 5%;
+}
+
+/* Mobile order: heading → image → paragraph */
+@media (max-width: 767px){
+    .solar .content h2{
+        order: 1;
+        font-size: 22px;
+        text-align: center;
+    }
+    .solar .img{
+        order: 2;
+        text-align: center;
+    }
+    .solar .img img{
+        width: 90%;    /* almost full width */
+        height: auto;  /* auto height to maintain aspect ratio */
+        border-radius: 14px;
+    }
+    .solar .content p{
+        order: 3;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #444;
+        text-align: justify;
+    }
+}
+
+/* Desktop view: image left, content right */
+@media (min-width: 768px){
+    .solar{
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 40px;
+    }
+    .solar .img{
+        flex: 1;
+        order: unset;
+    }
+    .solar .content{
+        flex: 1;
+        order: unset;
+    }
+    .solar .content h2{
+        text-align: left;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    .solar .content p{
+        text-align: justify;
+    }
+}
+
+
+
+        /* ===== DARK CCTV SECTION (IMAGE STYLE) ===== */
+        .CCTV{
+            display: flex;
+            min-height: 50vh;
+            background: linear-gradient(
+                rgba(0,0,0,0.75),
+                rgba(0,0,0,0.75)
+            ),
+            url("Images/cc1.jpeg");
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 80px;
+            gap: 60px;
+        }
+
+        .CCTV .content1{
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .CCTV .content1 h2{
+            font-size: 48px;
+            line-height: 1.3;
+            text-transform: uppercase;
+        }
+
+        .CCTV .content2{
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .CCTV .content2 p{
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+         
+            h1 {
+                font-size: 26px;
+                height: 220px;
+            }
+
+            .CCTV{
+                flex-direction: column;
+                padding: 40px;
+            }
+
+            .CCTV .content1 h2{
+                font-size: 30px;
+                text-align: center;
+            }
+        }
+
+        /* ===== SLIDER WRAPPER ===== */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ===== SCROLL BUTTONS ===== */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            font-size: 24px;
+            width: 40px;
+            height: 60px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .scroll-btn:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+        .left-btn { left: 0; }
+        .right-btn { right: 0; }
+
+        /* ===== PRODUCT SCROLL ===== */
+        .product-scroll {
+            display: flex;
+            gap: 15px;                 /* gap between cards */
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 60px;        /* leave space for buttons */
+            scroll-snap-type: x mandatory;
+
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .product-scroll::-webkit-scrollbar { display: none; }
+
+        /* ===== CARD ===== */
+        .product-card {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 320px;
+            border-radius: 20px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            scroll-snap-align: start;
+            background: transparent;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== IMAGE ===== */
+        .img-box {
+            width: 95%;
+            height: 95%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+       
+
+@media (max-width: 768px) {
+
+    /* ===== TOP BANNER TEXT ===== */
+    h1 {
+        font-size: 22px;          /* medium size */
+        height: 200px;
+        text-align: center;
+        padding: 0 15px;
+        line-height: 1.3;
+    }
+    /* ===== DARK CCTV SECTION ===== */
+    
+    .CCTV .content1 h2 {
+        font-size: 22px;
+        text-align: center;
+        line-height: 1.3;
+    }
+    .CCTV {
+        flex-direction: column;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+  
+
+    .CCTV .content2 p {
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: justify;
+    }
+
+    /* ===== PRODUCT SLIDER ===== */
+    .product-card {
+        width: 240px;
+        height: 280px;
+    }
+
+    .scroll-btn {
+        width: 35px;
+        height: 50px;
+        font-size: 20px;
+    }
+}
+
+/* IMAGE + TEXT SECTION */
+.container.my-5 img {
+    width: 80%;
+    height: 500px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Heading styling */
+.container.my-5 h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 15px;
+}
+
+/* Paragraph styling */
+.container.my-5 p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    text-align: justify;
+}
+
+/* Mobile specific adjustments */
+@media (max-width: 767px) {
+    .container.my-5 h2.d-block.d-md-none {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    .container.my-5 p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .container.my-5 img {
+        width: 90%;
+        margin: 0 auto;
+        height: 50%;
+    }
+}
+
+/* Desktop adjustments */
+@media (min-width: 768px) {
+    .container.my-5 h2.d-none.d-md-block {
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR (BOOTSTRAP) ================= -->
+ <nav class="navbar navbar-expand-lg navbar fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img src="Images/logobg.png" alt="Logo" class="logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="container">
+
+
+
+      <div class="collapse navbar-collapse justify-content-center mobile-nav" id="navbar">
+        <ul class="navbar-nav gap-lg-4 align-items-lg-center">
+
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="solarsystems.html">Solar</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Electronic Security
+            </a>
+            <ul class="dropdown-menu p-2">
+              <li><a class="dropdown-item p-2" href="cctv.html">Charging Points & Environment Project</a></li>      
+              <li><a class="dropdown-item p-2" href="intercom.html">Intercom Systems(EPABX/IPABX)</a></li>
+              <li><a class="dropdown-item p-2" href="fire.html">Fire Detection System</a></li>
+              <li><a class="dropdown-item p-2" href="controlacesses.html">Access Control Systems</a></li>
+              <li><a class="dropdown-item p-2" href="boom.html">Boom Barriers</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="electricalpage.html">Electrical</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="contactUs.html">Contact</a>
+          </li>
+
+        </ul>
+      </div>
+
+      <a href="contactUs.html" class="btn request-btn d-none d-lg-block"
+        style="background-color: #093043;color:white;padding:10px">
+        Request A Quote
+      </a>
+
+    </div>
+  </nav>
+
+<!-- TOP BANNER -->
+<h1>Charging Points & Environment Project</h1>
+<!-- IMAGE + TEXT SECTION -->
+<div class="container my-5">
+    <div class="row align-items-center">
+
+        <!-- HEADING (Mobile) -->
+        <div class="col-12 d-block d-md-none text-center mb-3">
+            <h2 class="fw-bold">Charging Points & Environment Project</h2>
+        </div>
+
+        <!-- IMAGE -->
+        <div class="col-12 col-md-6 text-center mb-3 mb-md-0">
+            <img src="Images/rrr.cms" alt="EV Charging Station" class="img-fluid rounded shadow-sm">
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-12 col-md-6">
+            <!-- Heading for md+ screens -->
+            <h2 class="d-none d-md-block fw-bold">Charging Points & Environment Project</h2>
+            <p class="fs-6 text-muted">
+                Our Charging Points & Environment Project focuses on building sustainable infrastructure that supports electric mobility and environmental responsibility. We provide modern EV charging solutions designed for residential, commercial, and public spaces.
+                <br><br>
+                By integrating smart charging technology with eco-friendly practices, our solutions help reduce carbon emissions, optimize energy usage, and support a cleaner, greener future. These projects are designed to be scalable, reliable, and aligned with global sustainability goals.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- EV CHARGER TYPES SECTION -->
+<div class="container my-5 py-5 bg-light rounded-3 shadow-sm">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h2 class="fw-bold">EV Charger Types</h2>
+            <p class="text-muted fs-6"><center>
+                We offer a complete range of electric vehicle charging solutions designed for efficiency,
+                sustainability, and future-ready infrastructure.</center>
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- AC CHARGER -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 hover-scale">
+                <div class="mb-3">
+                    <img src="Images/acc.png" alt="AC Charger" width="60">
+                </div>
+                <h5 class="card-title fw-bold">AC Chargers</h5>
+                <p class="card-text text-muted">
+                    AC chargers are ideal for homes, workplaces, and parking areas. They provide safe and reliable charging for daily EV usage with moderate charging speeds.
+                </p>
+                <ul class="list-unstyled text-start">
+                    <li>✔ Level 1 & Level 2 Charging</li>
+                    <li>✔ Cost-effective solution</li>
+                    <li>✔ Ideal for overnight charging</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DC FAST CHARGER -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 hover-scale">
+                <div class="mb-3">
+                    <img src="Images/dc.jpg" alt="DC Fast Charger" width="60">
+                </div>
+                <h5 class="card-title fw-bold">DC Fast Chargers</h5>
+                <p class="card-text text-muted">
+                    DC fast chargers deliver high-speed charging and are best suited for highways, commercial hubs, and public charging stations.
+                </p>
+                <ul class="list-unstyled text-start">
+                    <li>✔ Rapid charging in minutes</li>
+                    <li>✔ Ideal for long-distance travel</li>
+                    <li>✔ High power output</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SOLAR-INTEGRATED CHARGER -->
+        <div class="col-12 col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-3 hover-scale">
+                <div class="mb-3">
+                    <img src="Images/si.jpg" alt="Solar Charger" width="60">
+                </div>
+                <h5 class="card-title fw-bold">Solar-Integrated Chargers</h5>
+                <p class="card-text text-muted">
+                    Solar-integrated EV chargers combine renewable energy with smart charging technology, reducing grid dependency and carbon emissions.
+                </p>
+                <ul class="list-unstyled text-start">
+                    <li>✔ Eco-friendly charging</li>
+                    <li>✔ Reduced electricity costs</li>
+                    <li>✔ Smart energy management</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Additional CSS (add to your main CSS or <style> tag) -->
+<style>
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+
+<footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="Images/logo.jpeg"     style="border-radius: 50%;" alt="Auxerion" class="footer-logo">
+<p class="footer-text">
+  Solar energy is a clean and renewable power source that harnesses sunlight to generate electricity efficiently.<br>
+  It reduces energy costs, lowers carbon emissions, and supports a sustainable future.
+</p>
+
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quicklinks</h5>
+          <ul class="footer-lists">
+            <li><i class="fas fa-caret-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="about.html">About</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="solarsystems.html">Solar</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="contactUs.html">Contact</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="electricalpage.html">Electricals</a></li>
+            
+            
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">About</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-caret-right"></i> <a href="cctv.html">Charging Points & Environment Projects
+            </a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="intercom.html">Intercom Systems (EPABX/IPABX)</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="fire.html">Fire Detection System</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="boom.html">Boom Barriers</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="controlacesses.html">Access Control Systems</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Address</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-location-dot"></i> <a href="#"> Plot No. G1, Swathi Sai Homes,<br>
+            Srinivasa Rao Thota, Beside Narasaraopet Road,<br>
+            Guntur, Andhra Pradesh</a></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+919439847247">For Enquires - 94398 47247</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto: contact@auxeronenergies.com"> contact@auxeronenergies.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="footer-bottom ">
+    <div class="container text-center">Copyright © 2026 <strong>AUXERON Engineering</strong> | All Rights Reserved.
+    </div>
+    <div class="container text-center">Designed by @ <a href="https://ygrgobalitservices.com/" target="_blank">YGR
+        Gobal IT Services Pvt.Ltd.2023</a></div>
+  </div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Slider JS -->
+<script>
+const scrollContainer = document.getElementById("productScroll");
+const cards = scrollContainer.querySelectorAll(".product-card");
+let currentIndex = 0;
+
+function scrollRight() {
+    if (currentIndex < cards.length - 1) {
+        currentIndex++;
+        scrollToCard();
+    }
+}
+
+function scrollLeft() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        scrollToCard();
+    }
+}
+
+function scrollToCard() {
+    const cardWidth = cards[0].offsetWidth + 15; // card + gap
+    scrollContainer.scrollTo({
+        left: cardWidth * currentIndex,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>

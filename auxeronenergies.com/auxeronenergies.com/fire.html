@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fire Detection System</title>
+
+  <link rel="icon" type="image/png" href="Images/logobg.png">
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+   <link href="footer1.css" rel="stylesheet">
+
+<style>
+body{
+  background:#f5f7fa;
+  color:#333;
+  font-family:"Segoe UI", sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+    .navbar {
+  background: #ffffff;
+  padding: 12px 0;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  margin-left: 40px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #222;
+}
+
+.navbar-nav .nav-link:hover {
+  color: rgb(245, 131, 10);
+}
+.navbar-nav .nav-link.active {
+  background: #0e1d3b;
+  color: #ffffff !important;
+  border-radius: 20px;
+}
+.navbar .dropdown:hover > .dropdown-menu {
+  display: block;
+  margin-top: 0;
+
+}
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+.dropdown-menu {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+  background-color: rgb(255, 255, 255);
+}
+
+.dropdown:hover .dropdown-menu {
+  transform: translateX(-15px);
+  pointer-events: auto;
+}
+.dropdown-menu .dropdown-item:hover{
+    color: rgb(245, 131, 10);
+    background-color:rgb(255, 255, 255);
+    transform: scale(1.05);
+}
+.request-btn {
+  background: #0b2a3a;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.request-btn:hover {
+  background: #093043;
+  color: #fff;
+}
+.h2 .col-12 .order-1{
+    margin-right: 1000px;
+}
+
+@media (max-width: 576px) {
+  .logo {
+    height: 40px;
+  }
+  .navbar-toggler{
+    margin-right: 20px;
+  }
+   .mobile-nav {
+    top: 0;
+    left: 0;
+
+    height: 100vh;
+    width: 260px;
+    max-width: 85%;
+
+    background: #ffffff;
+    padding: 70px 20px 20px;
+
+    transform: translateX(-100%);
+    transition: transform 0.10s ease;
+
+    z-index: 1050;
+    overflow-y: auto;
+  }
+  .mobile-nav.show {
+    transform: translateX(0);
+  }
+
+  .mobile-nav .navbar-nav {
+    align-items: flex-start;
+  }
+
+  .mobile-nav .nav-link {
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .mobile-nav .dropdown-menu {
+    position: static;
+    display: none;
+    border: none;
+    box-shadow: none;
+    padding-left: 15px;
+  }
+
+  .mobile-nav .dropdown.show .dropdown-menu {
+    display: block;
+  }
+ 
+}
+/* ================= HERO ================= */
+.hero{
+  margin-top:80px;
+  background:linear-gradient(rgba(5,40,60,.85),rgba(5,40,60,.85)),
+url("Images/fire5.jpeg")
+center / cover no-repeat;
+
+  height:30vh;
+  border-bottom-left-radius: 40px;
+ border-bottom-right-radius: 40px;
+}
+
+/* ================= IMAGE ================= */
+.fire-img img{
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ================= FEATURES ================= */
+.feature-card{
+  background:#fff;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:.3s;
+}
+.feature-card:hover{
+  transform:translateY(-6px);
+}
+
+/* ================= SECOND HERO ================= */
+.hero2{
+  background:linear-gradient(rgba(0,0,0,.85),rgba(0,40,50,.9)),
+  url("https://images.unsplash.com/photo-1581092335397-9583eb92d232") center/cover;
+  border-radius:18px;
+}
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img 
+        src="Images/logo.jpeg" 
+        alt="Logo" 
+        class="logo"
+      >
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  <div class="container">
+    
+    
+
+    <div class="collapse navbar-collapse justify-content-center mobile-nav" id="navbar">
+      <ul class="navbar-nav gap-lg-4 align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="Solarsystems.html">Solar</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#">
+            Electronic Security
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item p-2" href="cctv.html">Charging points & Environment project</a></li>
+            <li><a class="dropdown-item p-2" href="intercom.html">Intercom Systems(EPABX/IPABX)</a></li>
+            <li><a class="dropdown-item p-2" href="fire.html">Fire Detection System</a></li>
+            <li><a class="dropdown-item p-2" href="controlacesses.html">Access Control Systems</a></li>
+            <li><a class="dropdown-item p-2" href="boom.html">Boom Barriers</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="electricalpage.html">Electrical</a>
+        </li>
+                 <li class="nav-item">
+          <a class="nav-link" href="footer.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contactUs.html">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+
+    <a href="contactUs.html" class="btn request-btn d-none d-lg-block">
+      Request A Quote
+    </a>
+
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div class="container1 my-4">
+  <div class="hero d-flex align-items-center justify-content-center text-white">
+    <h1 class="fw-semibold">Fire Detection System</h1>
+  </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="container py-5">
+  <div class="row align-items-center g-5">
+
+    <!-- H2 FOR MOBILE ONLY -->
+    <div class="col-12 d-block d-lg-none">
+      <h2 class="fw-bold mb-3 text-primary text-center">
+        Advanced Fire Detection System
+      </h2>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="col-lg-6 text-center fire-img">
+      <img src="Images/fire5.jpeg" class="img-fluid w-75">
+    </div>
+
+    <!-- TEXT CONTENT -->
+    <div class="col-lg-6">
+
+      <!-- H2 FOR DESKTOP ONLY -->
+      <h2 class="fw-bold mb-3 text-primary d-none d-lg-block">
+        Advanced Fire Detection System
+      </h2>
+
+      <p>
+        <strong>Auxeron Energies and Construction Private Limited</strong> provides early detection using smoke and heat sensors to protect lives and property.
+      </p>
+
+      <p>
+        Integrated monitoring ensures fast emergency response, keeping buildings safe and secure.
+      </p>
+      <p>
+          <strong>Auxeron Energies and Construction Private Limited</strong> uses advanced analytics to detect fire risks before they escalate, helping prevent property damage and loss of life.
+        </p>
+
+      <!-- HIDDEN EXTRA CONTENT -->
+      <div id="moreContent" style="display:none;">
+        
+
+        <p>
+          The system includes 24/7 monitoring and instant alerts to fire control teams and building management, reducing emergency response time.
+        </p>
+
+        <p>
+          Easy installation and maintenance make it suitable for residential, commercial, and industrial applications, ensuring safety across all environments.
+        </p>
+      </div>
+
+      <!-- READ MORE / LESS BUTTON -->
+      <button 
+        class="btn btn-outline-dark rounded-pill px-4"
+        onclick="toggleReadMore()"
+        id="readMoreBtn"
+      >
+        Read More
+      </button>
+
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="row mt-5 g-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card text-center">
+        <h5>Smoke Detection</h5>
+        <p>Early alerts</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card text-center">
+        <h5>Heat Sensors</h5>
+        <p>Accurate triggers</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card text-center">
+        <h5>24/7 Monitoring</h5>
+        <p>Always active</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card text-center">
+        <h5>Easy Install</h5>
+        <p>Quick setup</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleReadMore() {
+  const content = document.getElementById("moreContent");
+  const btn = document.getElementById("readMoreBtn");
+
+  if (content.style.display === "none") {
+    content.style.display = "block";
+    btn.innerText = "Read Less";
+  } else {
+    content.style.display = "none";
+    btn.innerText = "Read More";
+  }
+}
+</script>
+
+
+<!-- ================= SECOND HERO ================= -->
+<div class="container my-5">
+  <div class="hero2 text-white p-5 rounded-4">
+
+    <h2 class="fw-bold">Fire Door Control Systems</h2>
+
+    <p>
+      Fire Door Control systems are a critical part of modern fire safety 
+      infrastructure. These systems automatically control fire-rated doors 
+      during emergencies, helping to prevent the spread of fire, heat, and 
+      smoke while keeping escape routes safe and accessible.
+    </p>
+
+    <p>
+      <strong>Auxeron Energies and Construction Private Limited</strong> 
+      provides advanced fire door control solutions that integrate seamlessly 
+      with fire alarm and detection systems to enhance overall building safety.
+    </p>
+
+    <!-- HIDDEN EXTRA CONTENT -->
+    <div id="moreFireDoor" style="display:none;">
+
+      <p>
+        In the event of a fire alarm, fire doors are automatically released or 
+        closed to compartmentalize affected areas. This containment strategy 
+        significantly reduces fire spread and provides occupants with 
+        additional time to evacuate safely.
+      </p>
+
+      <p>
+        Fire door control systems are widely used in commercial complexes, 
+        hospitals, hotels, shopping malls, industrial facilities, and 
+        high-rise residential buildings where strict fire safety compliance 
+        is required.
+      </p>
+
+      <p>
+        Auxeron’s solutions are designed with fail-safe mechanisms, manual 
+        override options, and continuous system monitoring. Our expert 
+        installation and maintenance services ensure long-term reliability, 
+        regulatory compliance, and enhanced protection for people and property.
+      </p>
+
+    </div>
+
+    <!-- READ MORE / LESS BUTTON -->
+    <button 
+      class="btn btn-outline-light rounded-pill px-4 mt-3"
+      onclick="toggleFireDoor()"
+      id="fireDoorBtn"
+    >
+      Read More
+    </button>
+
+  </div>
+</div>
+
+<script>
+function toggleFireDoor() {
+  const content = document.getElementById("moreFireDoor");
+  const btn = document.getElementById("fireDoorBtn");
+
+  if (content.style.display === "none") {
+    content.style.display = "block";
+    btn.innerText = "Read Less";
+  } else {
+    content.style.display = "none";
+    btn.innerText = "Read More";
+  }
+}
+</script>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+
+
+
+<section class="products my-5">
+    <div class="slider-wrapper">
+      
+
+        <div class="product-scroll" id="productScroll">
+            <div class="product-card"><div class="img-box"><img src="Images/fire5.jpeg"></div></div>
+            <div class="product-card"><div class="img-box"><img src="Images/fire1.jpg"></div></div>
+            <div class="product-card"><div class="img-box"><img src="Images/fire2.jpeg"></div></div>
+            <div class="product-card"><div class="img-box"><img src="Images/fire3.jpeg"></div></div>
+            <div class="product-card"><div class="img-box"><img src="Images/fire4.jpeg"></div></div>
+        </div>
+
+        
+    </div>
+</section>
+
+<style>
+  /* ===== SLIDER WRAPPER ===== */
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ===== SCROLL BUTTONS ===== */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            font-size: 24px;
+            width: 40px;
+            height: 60px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .scroll-btn:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+        .left-btn { left: 0; }
+        .right-btn { right: 0; }
+
+        /* ===== PRODUCT SCROLL ===== */
+        .product-scroll {
+            display: flex;
+            gap: 15px;                 /* gap between cards */
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 60px;        /* leave space for buttons */
+            scroll-snap-type: x mandatory;
+
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .product-scroll::-webkit-scrollbar { display: none; }
+
+        /* ===== CARD ===== */
+        .product-card {
+            flex: 0 0 auto;
+            width: 280px;
+            height: 280px;
+            border-radius: 20px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            scroll-snap-align: start;
+            background: transparent;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== IMAGE ===== */
+        .img-box {
+            width: 95%;
+            height: 95%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+</style>
+
+<footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6">
+          <img src="Images/logo.jpeg"     style="border-radius: 50%;" alt="Auxerion" class="footer-logo">
+<p class="footer-text">
+  Solar energy is a clean and renewable power source that harnesses sunlight to generate electricity efficiently.<br>
+  It reduces energy costs, lowers carbon emissions, and supports a sustainable future.
+</p>
+
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h5 class="footer-title">Quicklinks</h5>
+          <ul class="footer-lists">
+            <li><i class="fas fa-caret-right"></i> <a href="index.html">Home</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="about.html">About</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="solarsystems.html">Solar</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="contactUs.html">Contact</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="electricalpage.html">Electricals</a></li>
+            
+            
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">About</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-caret-right"></i> <a href="cctv.html">Charging Points & Environment Projects
+            </a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="intercom.html">Intercom Systems (EPABX/IPABX)</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="fire.html">Fire Detection System</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="boom.html">Boom Barriers</a></li>
+            <li><i class="fas fa-caret-right"></i> <a href="controlacesses.html">Access Control Systems</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Address</h5>
+          <ul class="footer-list">
+            <li><i class="fas fa-location-dot"></i> <a href="#"> Plot No. G1, Swathi Sai Homes,<br>
+            Srinivasa Rao Thota, Beside Narasaraopet Road,<br>
+            Guntur, Andhra Pradesh</a></li>
+            <li><i class="fas fa-phone"></i> <a href="tel:+919439847247">For Enquires - 94398 47247</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto: contact@auxeronenergies.com"> contact@auxeronenergies.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+<div class="footer-bottom ">
+    <div class="container text-center">Copyright © 2026 <strong>AUXERON Engineering</strong> | All Rights Reserved.</div>
+    <div class="container text-center">Designed by @ <a href="https://ygrgobalitservices.com/" target="_blank">YGR Gobal IT Services Pvt.Ltd.2023</a></div>
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const slider = document.getElementById("productSlider");
+function scrollSlider(dir){
+  const card = slider.querySelector(".product-card");
+  slider.scrollBy({ left:dir*(card.offsetWidth+20), behavior:"smooth" });
+}
+</script>
+
+</body>
+</html>
